@@ -101,8 +101,17 @@ export async function openPage(browser: Browser): Promise<Page> {
   throw new PageTabLostError(browser, exit, explained);
 }
 
+// Chrome leaves calls to an ended page process pending; closing the page rejects them with "Target closed".
+function closePageOnCrash(page: Page): void {
+  page.on("error", (error) => {
+    console.warn(`[FrameCapture] page process ended: ${error.message}`);
+    void page.close().catch(() => {});
+  });
+}
+
 export async function openFilmPage(browser: Browser): Promise<Page> {
   const page = await openPage(browser);
   answerPageDialogs(page);
+  closePageOnCrash(page);
   return page;
 }

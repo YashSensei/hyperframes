@@ -43,6 +43,7 @@ describe("createStaticVerificationPage", () => {
       mainFrame: () => ({}),
       evaluateOnNewDocument: vi.fn().mockResolvedValue(undefined),
       setViewport: vi.fn().mockRejectedValue(new Error("viewport failed")),
+      on: vi.fn(),
       close: vi.fn().mockResolvedValue(undefined),
     };
     const session = {

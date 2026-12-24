@@ -28,6 +28,7 @@ it.each([
     const outputDir = mkdtempSync(join(tmpdir(), "hf-partial-config-"));
     const injected: string[] = [];
     const page = {
+      on: vi.fn(),
       mainFrame: () => ({
         client: Object.setPrototypeOf(
           { send: vi.fn().mockResolvedValue(undefined) },

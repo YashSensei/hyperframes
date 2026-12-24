@@ -26,6 +26,7 @@ vi.mock("./browserManager.js", async (importOriginal) => ({
       version: async () => "Chrome/150.0.0.0",
       newPage: async () => ({
         mainFrame: () => ({}),
+        on: () => {},
         evaluateOnNewDocument: async () => {},
         setViewport: async () => {},
         evaluate: async () => undefined,

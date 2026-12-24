@@ -34,6 +34,7 @@ describe("createCaptureSession construction ownership", () => {
         blocked === resource ? new Promise<void>(() => {}) : Promise.resolve();
       const page = {
         mainFrame: () => ({ client: Object.setPrototypeOf({ send }, CDPSession.prototype) }),
+        on: vi.fn(),
         evaluateOnNewDocument: vi.fn().mockRejectedValue(new Error("bootstrap failed")),
         close: vi.fn(() => closeResult("page")),
       } as unknown as Page;
